@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱奇艺体育 · 快速识别指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #f5f9fc;
+            color: #1a2a3a;
+            line-height: 1.6;
+            padding: 1.5rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(145deg, #e0f0f2 0%, #c7e3e8 100%);
+            border-radius: 28px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 6px 16px rgba(0, 90, 100, 0.08);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #004d5a;
+            margin-bottom: 1rem;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #2b5f6a;
+            max-width: 600px;
+            border-left: 4px solid #2a9d8f;
+            padding-left: 1.2rem;
+        }
+
+        /* 网格卡片 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin: 2.8rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 70, 80, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid #d9e9ed;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 100, 110, 0.10);
+            border-color: #8fcbd2;
+        }
+
+        .card .icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.6rem;
+            display: inline-block;
+            background: #e0f2f0;
+            width: 48px;
+            height: 48px;
+            line-height: 48px;
+            text-align: center;
+            border-radius: 14px;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #004d5a;
+            margin-bottom: 0.6rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #2f4a55;
+        }
+
+        .highlight-tag {
+            display: inline-block;
+            background: #2a9d8f;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.02em;
+        }
+
+        /* 场景 + 提示 区块 */
+        .scenario-wrap {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem 2rem 2.2rem;
+            margin: 2.5rem 0;
+            border: 1px solid #d0e4e9;
+        }
+
+        .scenario-wrap h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #004d5a;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .scenario-list {
+            list-style: none;
+        }
+
+        .scenario-list li {
+            padding: 0.9rem 0;
+            border-bottom: 1px dashed #d3e4e9;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .scenario-list li:last-child {
+            border-bottom: none;
+        }
+
+        .scenario-list .emoji-bg {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            background: #d7edf1;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .scenario-list strong {
+            color: #004d5a;
+        }
+
+        .note {
+            background: #e8f4f5;
+            border-radius: 18px;
+            padding: 1.2rem 1.8rem;
+            margin-top: 1.8rem;
+            font-size: 0.95rem;
+            color: #1c4c56;
+            border-left: 5px solid #2a9d8f;
+        }
+
+        .faq-mini {
+            margin: 2.2rem 0 1.8rem;
+        }
+
+        .faq-mini details {
+            background: white;
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.8rem;
+            border: 1px solid #d0e4e9;
+            transition: 0.1s;
+        }
+
+        .faq-mini summary {
+            font-weight: 600;
+            color: #004d5a;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-mini summary::after {
+            content: "+";
+            font-size: 1.3rem;
+            color: #2a9d8f;
+        }
+
+        .faq-mini details[open] summary::after {
+            content: "−";
+        }
+
+        .faq-mini p {
+            margin-top: 0.8rem;
+            color: #2f4a55;
+        }
+
+        .footer-note {
+            margin-top: 2.8rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid #cde0e5;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #3f6875;
+        }
+
+        .dot-sep {
+            margin: 0 0.4rem;
+            opacity: 0.4;
+        }
+
+        a {
+            color: #0e7a6b;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        a:hover {
+            border-bottom-color: #0e7a6b;
+        }
+
+        /* responsive */
+        @media (max-width: 540px) {
+            body {
+                padding: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .grid {
+                gap: 1.2rem;
+            }
+
+            .scenario-wrap {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .footer-note {
+                flex-direction: column;
+                gap: 0.6rem;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>爱奇艺体育 · 速览</h1>
+        <div class="sub">
+            想快速判断一个网站是否提供你需要的体育内容？从使用场景到内容边界，这里帮你理清。
+        </div>
+    </section>
+
+    <!-- 摘要卡片：产品说明式 -->
+    <div class="grid">
+        <div class="card">
+            <div class="icon">📋</div>
+            <h3>核心定位</h3>
+            <p><span class="highlight-tag">聚合型体育平台</span></p>
+            <p><a href="https://webs-iqy.com">爱奇艺体育</a> 围绕足球、篮球、网球等主流赛事，提供赛程、数据、短视频及部分直播信息。并非单一版权平台，而是集成多来源内容。</p>
+        </div>
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h3>亮点特征</h3>
+            <p>赛程日历、实时比分、球队资料、集锦短频。界面偏资讯风格，导航直接，适合赛前查资料、赛后看精华。</p>
+        </div>
+        <div class="card">
+            <div class="icon">🧭</div>
+            <h3>使用建议</h3>
+            <p>如你希望快速浏览当日重点赛事、获取对阵信息或查看过往战绩，该站可作为常用入口。但具体直播源需按站内指引确认。</p>
+        </div>
+        <div class="card">
+            <div class="icon">⚖️</div>
+            <h3>可信说明</h3>
+            <p>平台内容来自公开体育数据及合作方，更新频率稳定。不提供未经授权的盗播或非法流，请依规使用。</p>
+        </div>
+    </div>
+
+    <!-- 场景 + 使用提示 -->
+    <section class="scenario-wrap">
+        <h2>📌 典型使用场景</h2>
+        <ul class="scenario-list">
+            <li>
+                <span class="emoji-bg">⚽</span>
+                <div><strong>赛前准备</strong> — 查看某支球队近五场战绩、伤病简讯、交锋记录，一切在 <a href="https://webs-iqy.com">爱奇艺体育</a> 球队页面内完成。</div>
+            </li>
+            <li>
+                <span class="emoji-bg">🏀</span>
+                <div><strong>赛后回顾</strong> — 错过直播？进入赛程模块找到对应场次，通常配有集锦或战报，快速了解关键球。</div>
+            </li>
+            <li>
+                <span class="emoji-bg">🎾</span>
+                <div><strong>多赛事跟踪</strong> — 同时关注英超、CBA、大满贯，利用筛选功能定制个人赛历，免去到处搜索。</div>
+            </li>
+            <li>
+                <span class="emoji-bg">📱</span>
+                <div><strong>移动端轻量浏览</strong> — 页面针对手机做了适配，信息密度适中，通勤时刷赛果或明日赛程很方便。</div>
+            </li>
+        </ul>
+
+        <div class="note">
+            <strong>⚠️ 使用提示</strong> — 部分直播/回放链接可能跳转至第三方服务，建议留意页面上的版权标注。数据更新可能存在少量延迟，关键决策请以官方赛事源为准。
+        </div>
+    </section>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-mini">
+        <details>
+            <summary>爱奇艺体育 和 爱奇艺 是同一个账户吗？</summary>
+            <p>目前大部分场景下使用独立账号体系，但部分服务支持关联。建议首次使用时注册或通过常用方式登录，站内会有引导。</p>
+        </details>
+        <details>
+            <summary>网站主要覆盖哪些体育项目？</summary>
+            <p>以足球、篮球、网球为三大主轴，同时涉及电竞、综合体育（如斯诺克、搏击）等。具体项目可见首页导航分类。</p>
+        </details>
+        <details>
+            <summary>是否需要付费才能使用全部功能？</summary>
+            <p>基础数据、赛程、集锦等免费。部分直播/高清回放可能涉及会员权益，站内均有明确提示，无隐形消费。</p>
+        </details>
+    </div>
+
+    <!-- 底部信息 + 必要链接 -->
+    <div class="footer-note">
+        <span>
+            <a href="https://webs-iqy.com">爱奇艺体育</a>
+            <span class="dot-sep">·</span> 
+            内容聚合 · 赛事资讯
+        </span>
+        <span style="color:#3f6875;">仅供识别参考，实际功能以站点为准</span>
+    </div>
+
+</div>
+</body>
+</html>
